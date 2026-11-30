@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory Cards Game</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="game">
+
+    <header class="game-header">
+      <h1 class="game-title">Memory Cards</h1>
+
+      <ul class="stats">
+        <li class="stats-item">Moves: <span id="moves">0</span></li>
+        <li class="stats-item">Best: <span id="best-score">--</span></li>
+      </ul>
+    </header>
+    <main class="board" id="board" aria-label="Memory card board">
+    
+    </main>
+
+    <div class="controls">
+      <button class="btn btn--restart" id="restart-btn" type="button">Restart</button>
+
+      <label class="difficulty">
+        Difficulty
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </label>
+    </div>
+    <div class="overlay" id="win-overlay" hidden>
+      <div class="overlay-box">
+        <h2 class="overlay-title">You win!</h2>
+        <p class="overlay-text">
+          Moves: <span id="final-moves">0</span>
+        </p>
+        <button class="btn" id="play-again-btn" type="button">Play again</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
