@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guess the Number</title>
+  <style>
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  padding: 24px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  color: #eef0fb;
+  background: radial-gradient(circle at top, #24204f, #0b0e1a 65%);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.game-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 32px;
+  background: #151a2d;
+  border: 1px solid #2e3760;
+  border-radius: 22px;
+  box-shadow: 0 24px 60px #0007;
+}
+
+h1 {
+  margin-bottom: 24px;
+  text-align: center;
+  font-size: 2.1rem;
+}
+
+h1 span {
+  color: #22d3ee;
+}
+
+.intro {
+  margin-bottom: 24px;
+  color: #a3abcd;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.intro strong {
+  color: white;
+}
+
+h2 {
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+
+.levels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.level {
+  cursor: pointer;
+}
+
+.level input {
+  position: absolute;
+  opacity: 0;
+}
+
+.level span {
+  min-height: 105px;
+  padding: 12px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  color: #a3abcd;
+  background: #1e2540;
+  border: 2px solid #2e3760;
+  border-radius: 14px;
+}
+
+.level b {
+  color: white;
+  font-size: 1.05rem;
+}
+
+.level small:last-child {
+  color: #fbbf24;
+}
+
+.level input:checked + span {
+  border-color: #22d3ee;
+  background: #1b3150;
+}
+
+button {
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.primary {
+  width: 100%;
+  background: linear-gradient(135deg, #7c5cff, #5b3fe0);
+  box-shadow: 0 8px 20px #7c5cff55;
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.tag {
+  padding: 6px 14px;
+  color: #22d3ee;
+  border: 1px solid #22d3ee;
+  border-radius: 30px;
+  font-weight: bold;
+}
+
+.best {
+  color: #fbbf24;
+  font-size: 0.9rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stats div {
+  padding: 12px;
+  text-align: center;
+  background: #1e2540;
+  border-radius: 12px;
+}
+
+.stats small {
+  display: block;
+  color: #a3abcd;
+}
+
+.stats strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 1.8rem;
+}
+
+.progress-track {
+  height: 10px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  background: #1e2540;
+  border-radius: 20px;
+}
+
+#progress-bar {
+  width: 100%;
+  height: 100%;
+  background: #22d3ee;
+  transition: width 0.3s;
+}
+
+#progress-bar.low {
+  background: #fb7185;
+}
+
+#game-screen > label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.guess-row {
+  display: flex;
+  gap: 10px;
+}
+
+#guess-input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  color: white;
+  background: #0b0e1a;
+  border: 2px solid #2e3760;
+  border-radius: 12px;
+  font-size: 1.1rem;
+}
+
+#guess-input:focus {
+  outline: none;
+  border-color: #7c5cff;
+}
+
+.guess-row button {
+  min-width: 105px;
+}
+
+.message {
+  min-height: 52px;
+  margin: 15px 0;
+  padding: 14px 10px;
+  text-align: center;
+  font-weight: bold;
+  background: #1e2540;
+  border: 1px solid transparent;
+  border-radius: 12px;
+}
+
+.message.high {
+  color: #fbbf24;
+  border-color: #fbbf24;
+  background: #fbbf2418;
+}
+
+.message.low {
+  color: #22d3ee;
+  border-color: #22d3ee;
+  background: #22d3ee18;
+}
+
+.message.error {
+  color: #fb7185;
+  border-color: #fb7185;
+  background: #fb718518;
+}
+
+.history {
+  margin-top: 20px;
+}
+
+.history h2 {
+  margin-bottom: 8px;
+}
+
+#empty-history {
+  color: #a3abcd;
+  font-size: 0.9rem;
+}
+
+#history-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+#history-list li {
+  padding: 6px 12px;
+  background: #1e2540;
+  border: 1px solid #526080;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+#history-list li.high {
+  color: #fbbf24;
+}
+
+#history-list li.low {
+  color: #22d3ee;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.secondary {
+  flex: 1;
+  background: #1e2540;
+  border: 1px solid #2e3760;
+}
+
+#end-screen {
+  text-align: center;
+}
+
+.result-icon {
+  margin-bottom: 8px;
+  font-size: 3.5rem;
+}
+
+#result-title {
+  margin-bottom: 10px;
+  font-size: 1.7rem;
+}
+
+#result-message {
+  color: #a3abcd;
+  line-height: 1.5;
+}
+
+.secret-box {
+  margin: 20px 0;
+  padding: 14px;
+  background: #1e2540;
+  border-radius: 12px;
+}
+
+.secret-box strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 3rem;
+}
+
+.record {
+  margin-bottom: 15px;
+  color: #fbbf24;
+  font-weight: bold;
+}
+
+.back-button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+@media (max-width: 480px) {
+  .game-card {
+    padding: 22px 16px;
+  }
+
+  .levels {
+    grid-template-columns: 1fr;
+  }
+
+  .level span {
+    min-height: 75px;
+  }
+
+  .guess-row {
+    flex-direction: column;
+  }
+
+  .guess-row button {
+    width: 100%;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <main class="game-card">
+    <h1>Guess the <span>Number</span></h1>
+
+    <section id="start-screen">
+      <p class="intro">
+        I'm thinking of a number between <strong>1 and 100</strong>.
+        Can you guess it?
+      </p>
+
+      <h2>Choose a difficulty</h2>
+      <div class="levels">
+        <label class="level">
+          <input type="radio" name="difficulty" value="easy" checked>
+          <span><b>Easy</b><small>10 attempts</small><small id="easy-best">Best: –</small></span>
+        </label>
+
+        <label class="level">
+          <input type="radio" name="difficulty" value="medium">
+          <span><b>Medium</b><small>7 attempts</small><small id="medium-best">Best: –</small></span>
+        </label>
+
+        <label class="level">
+          <input type="radio" name="difficulty" value="hard">
+          <span><b>Hard</b><small>5 attempts</small><small id="hard-best">Best: –</small></span>
+        </label>
+      </div>
+
+      <button id="start-button" class="primary">Start Game</button>
+    </section>
+
+    <section id="game-screen" hidden>
+      <div class="top-row">
+        <span id="level-name" class="tag">Easy</span>
+        <span id="current-best" class="best">Best: –</span>
+      </div>
+
+      <div class="stats">
+        <div><small>Attempts left</small><strong id="attempts-left">10</strong></div>
+        <div><small>Guesses made</small><strong id="guesses-made">0</strong></div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progress-bar"></div>
+      </div>
+
+      <label for="guess-input">Enter a number from 1 to 100</label>
+      <div class="guess-row">
+        <input id="guess-input" type="number" min="1" max="100" placeholder="Your guess">
+        <button id="guess-button" class="primary">Guess</button>
+      </div>
+
+      <p id="message" class="message">Make your first guess!</p>
+
+      <div class="history">
+        <h2>Previous guesses</h2>
+        <p id="empty-history">No guesses yet.</p>
+        <ul id="history-list"></ul>
+      </div>
+
+      <div class="buttons">
+        <button id="reset-button" class="secondary">Reset Round</button>
+        <button id="new-game-button" class="secondary">New Game</button>
+      </div>
+    </section>
+
+    <section id="end-screen" hidden>
+      <div id="result-icon" class="result-icon">🏆</div>
+      <h2 id="result-title">Congratulations!</h2>
+      <p id="result-message"></p>
+      <div class="secret-box">The secret number was <strong id="secret-number"></strong></div>
+      <p id="record-message" class="record" hidden>⭐ New best score!</p>
+      <button id="play-again-button" class="primary">Play Again</button>
+      <button id="back-button" class="secondary back-button">Change Difficulty</button>
+    </section>
+  </main>
+
+  <script>
+const maxNumber = 100;
+const attemptsByLevel = {
+  easy: 10,
+  medium: 7,
+  hard: 5
+};
+let secretNumber = 0;
+let attemptsLeft = 10;
+let guesses = [];
+let currentLevel = "easy";
+let gameFinished = false;
+const startScreen = document.getElementById("start-screen");
+const gameScreen = document.getElementById("game-screen");
+const endScreen = document.getElementById("end-screen");
+
+const guessInput = document.getElementById("guess-input");
+const message = document.getElementById("message");
+const historyList = document.getElementById("history-list");
+function showScreen(screenName) {
+  startScreen.hidden = screenName !== "start";
+  gameScreen.hidden = screenName !== "game";
+  endScreen.hidden = screenName !== "end";
+}
+function makeRandomNumber() {
+  return Math.floor(Math.random() * maxNumber) + 1;
+}
+function getBestScore(level) {
+  const savedScore = localStorage.getItem("best-" + level);
+
+  if (savedScore === null) {
+    return null;
+  }
+
+  return Number(savedScore);
+}
+function updateBestScores() {
+  document.getElementById("easy-best").textContent = "Best: " + (getBestScore("easy") || "–");
+  document.getElementById("medium-best").textContent = "Best: " + (getBestScore("medium") || "–");
+  document.getElementById("hard-best").textContent = "Best: " + (getBestScore("hard") || "–");
+
+  const best = getBestScore(currentLevel);
+  document.getElementById("current-best").textContent = "Best: " + (best || "–");
+}
+function startRound() {
+  secretNumber = makeRandomNumber();
+  attemptsLeft = attemptsByLevel[currentLevel];
+  guesses = [];
+  gameFinished = false;
+  guessInput.value = "";
+  historyList.innerHTML = "";
+  document.getElementById("empty-history").hidden = false;
+
+  document.getElementById("level-name").textContent = currentLevel.toUpperCase();
+  document.getElementById("attempts-left").textContent = attemptsLeft;
+  document.getElementById("guesses-made").textContent = 0;
+
+  updateProgress();
+  updateBestScores();
+  showMessage("Make your first guess!", "");
+
+  showScreen("game");
+  guessInput.focus();
+}
+function updateProgress() {
+  const totalAttempts = attemptsByLevel[currentLevel];
+  const percent = (attemptsLeft / totalAttempts) * 100;
+
+  document.getElementById("progress-bar").style.width = percent + "%";
+  document.getElementById("progress-bar").classList.remove("low");
+
+  if (percent <= 30) {
+    document.getElementById("progress-bar").classList.add("low");
+  }
+}
+function showMessage(text, messageType) {
+  message.textContent = text;
+  message.className = "message";
+
+  if (messageType !== "") {
+    message.classList.add(messageType);
+  }
+}
+function addGuessToHistory(number, direction) {
+  const item = document.createElement("li");
+  item.textContent = number + " - " + direction;
+  item.className = direction;
+
+  historyList.appendChild(item);
+  document.getElementById("empty-history").hidden = true;
+}
+function giveHint(number) {
+  const difference = Math.abs(number - secretNumber);
+
+  if (number < secretNumber) {
+    if (difference <= 3) {
+      return "Extremely close! A little higher! 🔥";
+    } else if (difference <= 10) {
+      return "Very close! Go higher! 👀";
+    } else if (difference <= 20) {
+      return "Getting warmer! Try higher! 📈";
+    } else {
+      return "Too low! Aim higher! ⬆️";
+    }
+  } else {
+    if (difference <= 3) {
+      return "Extremely close! A little lower! 🔥";
+    } else if (difference <= 10) {
+      return "Very close! Go lower! 👀";
+    } else if (difference <= 20) {
+      return "Getting warmer! Try lower! 📉";
+    } else {
+      return "Too high! Aim lower! ⬇️";
+    }
+  }
+}
+function checkGuess() {
+  if (gameFinished) {
+    return;
+  }
+
+  const guess = Number(guessInput.value);
+  if (guessInput.value === "" || !Number.isInteger(guess)) {
+    showMessage("Please enter a whole number.", "error");
+    return;
+  }
+
+  if (guess < 1 || guess > 100) {
+    showMessage("Choose a number between 1 and 100.", "error");
+    return;
+  }
+
+  if (guesses.includes(guess)) {
+    showMessage("You already tried this number. Try another one.", "error");
+    return;
+  }
+  guesses.push(guess);
+  attemptsLeft = attemptsLeft - 1;
+
+  document.getElementById("attempts-left").textContent = attemptsLeft;
+  document.getElementById("guesses-made").textContent = guesses.length;
+  updateProgress();
+  if (guess === secretNumber) {
+    finishGame(true);
+    return;
+  }
+  if (guess > secretNumber) {
+    addGuessToHistory(guess, "high");
+  } else {
+    addGuessToHistory(guess, "low");
+  }
+  if (attemptsLeft === 0) {
+    finishGame(false);
+    return;
+  }
+  if (guess > secretNumber) {
+    showMessage(giveHint(guess), "high");
+  } else {
+    showMessage(giveHint(guess), "low");
+  }
+
+  guessInput.value = "";
+  guessInput.focus();
+}
+function finishGame(won) {
+  gameFinished = true;
+
+  document.getElementById("secret-number").textContent = secretNumber;
+
+  if (won) {
+    document.getElementById("result-icon").textContent = "🏆";
+    document.getElementById("result-title").textContent = "Congratulations!";
+    document.getElementById("result-message").textContent =
+      "You guessed the number in " + guesses.length + " attempts.";
+    const oldBest = getBestScore(currentLevel);
+
+    if (oldBest === null || guesses.length < oldBest) {
+      localStorage.setItem("best-" + currentLevel, guesses.length);
+      document.getElementById("record-message").hidden = false;
+    } else {
+      document.getElementById("record-message").hidden = true;
+    }
+  } else {
+    document.getElementById("result-icon").textContent = "💥";
+    document.getElementById("result-title").textContent = "Game Over";
+    document.getElementById("result-message").textContent =
+      "You used all your attempts. Better luck next time!";
+    document.getElementById("record-message").hidden = true;
+  }
+
+  updateBestScores();
+  showScreen("end");
+}
+document.getElementById("start-button").addEventListener("click", function () {
+  const selectedLevel = document.querySelector('input[name="difficulty"]:checked');
+  currentLevel = selectedLevel.value;
+  startRound();
+});
+
+document.getElementById("guess-button").addEventListener("click", checkGuess);
+guessInput.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+    checkGuess();
+  }
+});
+
+document.getElementById("reset-button").addEventListener("click", startRound);
+document.getElementById("play-again-button").addEventListener("click", startRound);
+
+document.getElementById("new-game-button").addEventListener("click", function () {
+  showScreen("start");
+  updateBestScores();
+});
+
+document.getElementById("back-button").addEventListener("click", function () {
+  showScreen("start");
+  updateBestScores();
+});
+updateBestScores();
+
+  </script>
+</body>
+</html>
