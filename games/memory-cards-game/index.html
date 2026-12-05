@@ -12,15 +12,18 @@
   <div class="game">
 
     <header class="game-header">
-      <h1 class="game-title">Memory Cards</h1>
+      <p class="game-kicker"><span class="aqua">#02</span> | Puzzle | Single Player</p>
+      <h1 class="game-title">Memory <span class="gradient-text">Cards</span></h1>
+      <p class="game-subtitle">Flip the cards, remember the cats, and match every pair in as few moves as you can.</p>
 
       <ul class="stats">
-        <li class="stats-item">Moves: <span id="moves">0</span></li>
-        <li class="stats-item">Best: <span id="best-score">--</span></li>
+        <li class="stats-item">Moves <span id="moves">0</span></li>
+        <li class="stats-item">Best <span id="best-score">--</span></li>
       </ul>
     </header>
+
     <main class="board" id="board" aria-label="Memory card board">
-    
+
     </main>
 
     <div class="controls">
@@ -35,9 +38,11 @@
         </select>
       </label>
     </div>
+
     <div class="overlay" id="win-overlay" hidden>
       <div class="overlay-box">
-        <h2 class="overlay-title">You win!</h2>
+        <p class="game-kicker aqua">Challenge complete</p>
+        <h2 class="overlay-title">You <span class="gradient-text">win!</span></h2>
         <p class="overlay-text">
           Moves: <span id="final-moves">0</span>
         </p>
@@ -50,4 +55,3 @@
   <script src="script.js"></script>
 </body>
 </html>
-

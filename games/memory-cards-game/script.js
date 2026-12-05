@@ -1,9 +1,3 @@
-let firstCard = null;
-let secondCard = null;
-let lockBoard = false;
-let moves = 0;
-let matchedPairs = 0;
-
 const ASSETS = [
   "cat-cola.jpeg",
   "cat-shy.jpeg",
@@ -18,23 +12,68 @@ const ASSETS = [
 ];
 
 const ASSET_PATH = "assets/";
+const FLIP_BACK_DELAY = 1000;
 
-const PAIR_COUNT = ASSETS.length;
+const DIFFICULTY_PAIRS = {
+  easy: 6,
+  medium: 8,
+  hard: ASSETS.length,
+};
 
 const board = document.getElementById("board");
+const movesDisplay = document.getElementById("moves");
+const bestScoreDisplay = document.getElementById("best-score");
+const restartBtn = document.getElementById("restart-btn");
+const difficultySelect = document.getElementById("difficulty");
+const winOverlay = document.getElementById("win-overlay");
+const finalMovesDisplay = document.getElementById("final-moves");
+const playAgainBtn = document.getElementById("play-again-btn");
+
+let firstCard = null;
+let secondCard = null;
+let lockBoard = false;
+let moves = 0;
+let matchedPairs = 0;
+let pairCount = DIFFICULTY_PAIRS.medium;
+let flipBackTimer = null;
+
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+function bestScoreKey() {
+  return `memory-cards-best-${difficultySelect.value}`;
+}
+
+function getBestScore() {
+  const value = Number(localStorage.getItem(bestScoreKey()));
+  return Number.isFinite(value) && value > 0 ? value : null;
+}
+
+function updateBestScoreDisplay() {
+  const best = getBestScore();
+  bestScoreDisplay.textContent = best ?? "--";
+}
+
+function updateMovesDisplay() {
+  movesDisplay.textContent = moves;
+}
+
 
 function buildDeck() {
-  const deck = ASSETS.slice(0, PAIR_COUNT).flatMap((file) => {
+  const chosen = shuffle([...ASSETS]).slice(0, pairCount);
+  const deck = chosen.flatMap((file) => {
     const name = file.replace(/\.[^.]+$/, "");
-    return [file, file].map((src) => ({ src, name }));
+    return [
+      { src: file, name },
+      { src: file, name },
+    ];
   });
-
-  for (let i = deck.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [deck[i], deck[j]] = [deck[j], deck[i]];
-  }
-
-  return deck;
+  return shuffle(deck);
 }
 
 function createCard({ src, name }, index) {
@@ -49,7 +88,6 @@ function createCard({ src, name }, index) {
   image.className = "card-image";
   image.src = ASSET_PATH + src;
   image.alt = name.replace(/-/g, " ");
-  image.loading = "lazy";
   image.draggable = false;
 
   card.append(image);
@@ -57,39 +95,55 @@ function createCard({ src, name }, index) {
 }
 
 function renderBoard() {
-  if (!board) return;
+  board.dataset.difficulty = difficultySelect.value;
   board.replaceChildren(...buildDeck().map(createCard));
 }
 
-renderBoard();
+function startGame() {
+  clearTimeout(flipBackTimer);
+  pairCount = DIFFICULTY_PAIRS[difficultySelect.value] ?? DIFFICULTY_PAIRS.medium;
+  firstCard = null;
+  secondCard = null;
+  lockBoard = false;
+  moves = 0;
+  matchedPairs = 0;
 
-board.addEventListener("click", handleCardClick);
+  winOverlay.hidden = true;
+  updateMovesDisplay();
+  updateBestScoreDisplay();
+  renderBoard();
+}
+
+function flipCard(card) {
+  card.classList.add("is-flipped");
+  card.setAttribute("aria-label", card.querySelector("img").alt);
+}
+
+function unflipCard(card) {
+  card.classList.remove("is-flipped");
+  card.setAttribute("aria-label", "Hidden card");
+}
 
 function handleCardClick(e) {
   const card = e.target.closest(".card");
 
-  if (!card) return;
-  if (lockBoard) return;
-  if (card === firstCard) return;
+  if (!card || lockBoard) return;
   if (card.classList.contains("is-flipped") || card.classList.contains("is-matched")) return;
 
-  card.classList.add("is-flipped");
+  flipCard(card);
 
   if (!firstCard) {
     firstCard = card;
+    return;
   }
 
   secondCard = card;
-
   lockBoard = true;
-
   moves += 1;
-
-  document.getElementById("moves").textContent - moves;
+  updateMovesDisplay();
 
   checkForMatch();
 }
-
 
 function checkForMatch() {
   const isMatch = firstCard.dataset.image === secondCard.dataset.image;
@@ -100,18 +154,15 @@ function checkForMatch() {
     matchedPairs += 1;
     resetTurn();
 
-    if (matchedPairs === PAIR_COUNT) {
-      document.getElementById("win-overlay").hidden - false;
-      const finalMovesDisplay = document.getElementById("final-moves");
-      finalMovesDisplay.textContent = `you win the game in ${moves} moves`
+    if (matchedPairs === pairCount) {
+      handleWin();
     }
-
   } else {
-    setTimeout(() => {
-      firstCard.classList.remove("is-flipped");
-      secondCard.classList.remove("is-flipped");
+    flipBackTimer = setTimeout(() => {
+      unflipCard(firstCard);
+      unflipCard(secondCard);
       resetTurn();
-    }, 5000);
+    }, FLIP_BACK_DELAY);
   }
 }
 
@@ -120,3 +171,21 @@ function resetTurn() {
   secondCard = null;
   lockBoard = false;
 }
+
+function handleWin() {
+  const best = getBestScore();
+  if (best === null || moves < best) {
+    localStorage.setItem(bestScoreKey(), String(moves));
+    updateBestScoreDisplay();
+  }
+
+  finalMovesDisplay.textContent = moves;
+  winOverlay.hidden = false;
+}
+
+board.addEventListener("click", handleCardClick);
+restartBtn.addEventListener("click", startGame);
+playAgainBtn.addEventListener("click", startGame);
+difficultySelect.addEventListener("change", startGame);
+
+startGame();
