@@ -1,3 +1,9 @@
+let firstCard = null;
+let secondCard = null;
+let lockBoard = false;
+let moves = 0;
+let matchedPairs = 0;
+
 const ASSETS = [
   "cat-cola.jpeg",
   "cat-shy.jpeg",
@@ -57,4 +63,60 @@ function renderBoard() {
 
 renderBoard();
 
+board.addEventListener("click", handleCardClick);
 
+function handleCardClick(e) {
+  const card = e.target.closest(".card");
+
+  if (!card) return;
+  if (lockBoard) return;
+  if (card === firstCard) return;
+  if (card.classList.contains("is-flipped") || card.classList.contains("is-matched")) return;
+
+  card.classList.add("is-flipped");
+
+  if (!firstCard) {
+    firstCard = card;
+  }
+
+  secondCard = card;
+
+  lockBoard = true;
+
+  moves += 1;
+
+  document.getElementById("moves").textContent - moves;
+
+  checkForMatch();
+}
+
+
+function checkForMatch() {
+  const isMatch = firstCard.dataset.image === secondCard.dataset.image;
+
+  if (isMatch) {
+    firstCard.classList.add("is-matched");
+    secondCard.classList.add("is-matched");
+    matchedPairs += 1;
+    resetTurn();
+
+    if (matchedPairs === PAIR_COUNT) {
+      document.getElementById("win-overlay").hidden - false;
+      const finalMovesDisplay = document.getElementById("final-moves");
+      finalMovesDisplay.textContent = `you win the game in ${moves} moves`
+    }
+
+  } else {
+    setTimeout(() => {
+      firstCard.classList.remove("is-flipped");
+      secondCard.classList.remove("is-flipped");
+      resetTurn();
+    }, 5000);
+  }
+}
+
+function resetTurn() {
+  firstCard = null;
+  secondCard = null;
+  lockBoard = false;
+}
