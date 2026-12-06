@@ -1,0 +1,277 @@
+:root {
+  --bg: rgb(1, 1, 28);
+  --bg-elevated: rgb(8, 8, 48);
+  --aqua: aqua;
+  --orange: orange;
+  --pink: #ed42c5;
+  --text: #fff;
+  --text-muted: rgba(255, 255, 255, 0.7);
+  --gradient: linear-gradient(to right, #3185ff, #6547f5, #a32de9, #ed42c5);
+  --radius: 18px;
+  --font: fantasy;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(49, 133, 255, 0.12), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(237, 66, 197, 0.1), transparent 40%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  letter-spacing: 0.04em;
+}
+
+.aqua {
+  color: var(--aqua);
+}
+
+.gradient-text {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.game {
+  width: min(92%, 640px);
+  margin: 0 auto;
+  padding: 32px 0 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.back-link {
+  align-self: flex-start;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--aqua);
+}
+
+.game-header {
+  text-align: center;
+}
+
+.game-kicker {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.game-title {
+  margin: 0;
+  font-size: clamp(2.6rem, 7vw, 4rem);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.game-subtitle {
+  max-width: 480px;
+  margin: 12px auto 24px;
+  line-height: 1.7;
+  font-weight: lighter;
+  color: var(--text-muted);
+}
+
+/* Mode selector */
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.mode-btn {
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.95rem;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.mode-btn:hover {
+  border-color: var(--aqua);
+  color: var(--text);
+}
+
+.mode-btn.is-active {
+  border-color: var(--aqua);
+  background: rgba(0, 255, 255, 0.1);
+  color: var(--aqua);
+}
+
+/* Scoreboard */
+.stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+}
+
+.stats-item span:last-child {
+  color: var(--text);
+  font-size: 1.3rem;
+}
+
+.stats-item--x span:last-child {
+  color: var(--aqua);
+}
+
+.stats-item--o span:last-child {
+  color: var(--pink);
+}
+
+/* Status line */
+.status {
+  margin: 0;
+  text-align: center;
+  font-size: 1.4rem;
+  min-height: 1.8em;
+}
+
+.status.is-win {
+  color: var(--orange);
+}
+
+/* Board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: min(100%, 420px);
+  margin: 0 auto;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: rgba(8, 8, 48, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cell {
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: clamp(2.6rem, 12vw, 4.2rem);
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.cell:hover:not(:disabled) {
+  border-color: var(--aqua);
+  background: rgba(0, 255, 255, 0.05);
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell.x {
+  color: var(--aqua);
+  text-shadow: 0 0 18px rgba(0, 255, 255, 0.5);
+}
+
+.cell.o {
+  color: var(--pink);
+  text-shadow: 0 0 18px rgba(237, 66, 197, 0.5);
+}
+
+.cell.x,
+.cell.o {
+  animation: pop 0.2s ease;
+}
+
+.cell.win {
+  border-color: var(--orange);
+  background: rgba(255, 165, 0, 0.12);
+}
+
+@keyframes pop {
+  from { transform: scale(0.6); }
+  to { transform: scale(1); }
+}
+
+/* Buttons */
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 12px;
+  background: var(--orange);
+  color: #000;
+  font: inherit;
+  font-size: 1.05rem;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+  background: #000;
+  color: var(--orange);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn--ghost:hover {
+  background: transparent;
+  color: var(--aqua);
+  border-color: var(--aqua);
+}
+
+.btn:focus-visible,
+.mode-btn:focus-visible,
+.cell:focus-visible {
+  outline: 2px solid var(--aqua);
+  outline-offset: 3px;
+}
