@@ -116,9 +116,11 @@
   /* ---------- Public API ---------- */
 
   async function submit(game, data) {
+    // Record the finish time now, before the username dialog (which may take a while).
+    const date = new Date().toISOString();
     const username = await ensureUsername();
     const entries = readAll();
-    entries.push({ game, username, date: new Date().toISOString(), ...data });
+    entries.push({ game, username, date, ...data });
     writeAll(entries);
     return username;
   }

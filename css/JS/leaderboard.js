@@ -8,9 +8,25 @@
 
   /* ---------- Helpers ---------- */
 
-  function formatDate(iso) {
+  // Finish timestamp cell: "6 Dec 2026, 02:23" with full date/time (incl. seconds) on hover.
+  function timeCell(iso) {
     const d = new Date(iso);
-    return isNaN(d) ? "--" : d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+    if (isNaN(d)) return cell("--");
+
+    const td = document.createElement("td");
+    td.className = "lb-time";
+    const time = document.createElement("time");
+    time.dateTime = d.toISOString();
+    time.title = d.toLocaleString(undefined, { dateStyle: "full", timeStyle: "medium" });
+    time.textContent = d.toLocaleString(undefined, {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    td.append(time);
+    return td;
   }
 
   function cell(text, className) {
@@ -76,6 +92,7 @@
         }
       });
       s.total = games.length;
+      s.lastDate = games.reduce((a, g) => (new Date(g.date) > new Date(a) ? g.date : a), games[0].date);
       s.winRate = s.total ? Math.round((s.wins / s.total) * 100) : 0;
       return s;
     });
@@ -92,10 +109,11 @@
         cell(s.losses),
         cell(`${s.winRate}%`),
         cell(s.points, "lb-score"),
+        timeCell(s.lastDate),
       ],
     }));
 
-    renderRows("tictactoe-body", rows, 7, "No games vs the CPU yet. Be the first!");
+    renderRows("tictactoe-body", rows, 8, "No games vs the CPU yet. Be the first!");
   }
 
   /* ---------- Memory & Guess: best (lowest) score per player per level ---------- */
@@ -128,7 +146,7 @@
         cell(b.difficulty || "--", "lb-level"),
         cell(b[field], "lb-score"),
         cell(b.wins),
-        cell(formatDate(b.date)),
+        timeCell(b.date),
       ],
     }));
 
@@ -154,7 +172,7 @@
         cell(v.username, "lb-name"),
         cell(v.vibe || "--", "lb-score"),
         cell(v.plays),
-        cell(formatDate(v.date)),
+        timeCell(v.date),
       ],
     }));
 

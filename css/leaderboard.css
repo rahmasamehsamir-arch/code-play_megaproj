@@ -218,6 +218,15 @@
     color: orange;
 }
 
+.lb-time {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+}
+
+.lb-time time {
+    cursor: help;
+}
+
 .lb-empty td {
     padding: 28px 8px;
     text-align: center;
