@@ -69,9 +69,20 @@ function play(index) {
   updateScores();
   render();
 
+  if (gameOver) saveResult(winner);
+
   if (!gameOver && isCpuMode() && current === "O") {
     cpuTimer = setTimeout(cpuMove, 450);
   }
+}
+
+/* ---------- Leaderboard ---------- */
+
+// Only games against the CPU are saved; 2-player games share one device and username.
+function saveResult(winner) {
+  if (!isCpuMode() || !window.CodePlayScores) return;
+  const result = !winner ? "draw" : winner.mark === "X" ? "win" : "loss";
+  CodePlayScores.submit("tictactoe", { difficulty: mode, result });
 }
 
 /* ---------- CPU ---------- */

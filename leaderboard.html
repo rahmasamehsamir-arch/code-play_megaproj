@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard | Code &amp; Play</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/leaderboard.css">
+    <link rel="icon" href="img/icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+    <nav class="d-flex nav">
+        <div class="wid-30 d-flex">
+            <i class="fa-solid fa-puzzle-piece icon"></i>
+            <p class="code">Code &amp; <span class="aqua">P</span>lay</p>
+        </div>
+
+        <div class="wid-50">
+            <ul class="d-flex wid-100">
+                <li><a href="index.html" class="marg">Home</a></li>
+                <li><a href="index.html#playnw" class="marg">Games</a></li>
+                <li><a href="leaderboard.html" class="marg aqua">Leaderboard</a></li>
+                <li><a href="" class="marg">About</a></li>
+            </ul>
+        </div>
+
+        <div class="wid-30">
+            <i class="fa-solid fa-volume-high aqua code"></i>
+        </div>
+    </nav>
+    <hr>
+
+    <main class="lb-page">
+        <header class="lb-header">
+            <p class="aqua">HALL OF FAME</p>
+            <h1 class="h1"><i class="fa-solid fa-trophy lb-trophy"></i> <span class="play">LEADERBOARD</span></h1>
+            <p class="des">The best scores from every game in the arcade. Play a game to get your name on the board!</p>
+
+            <div class="lb-user">
+                <span>Playing as <strong id="current-user" class="aqua">--</strong></span>
+                <button class="lb-btn" id="change-user-btn" type="button"><i class="fa-solid fa-user-pen"></i> Change username</button>
+                <button class="lb-btn lb-btn--danger" id="clear-btn" type="button"><i class="fa-solid fa-trash"></i> Clear all scores</button>
+            </div>
+        </header>
+
+        <div class="lb-grid">
+
+            <!-- Tic-Tac-Toe -->
+            <section class="lb-card" aria-labelledby="ttt-title">
+                <div class="lb-card-head">
+                    <div>
+                        <p class="lb-kicker"><span class="aqua">#01</span> | Classic</p>
+                        <h2 id="ttt-title">Tic-Tac-Toe</h2>
+                    </div>
+                    <a class="lb-play" href="games/tic-tac-toe-game/index.html">Play</a>
+                </div>
+                <p class="lb-note">Games vs CPU only. Points: Hard win = 3, Easy win = 1, Hard draw = 1.</p>
+                <div class="lb-table-wrap">
+                    <table class="lb-table">
+                        <thead>
+                            <tr><th>#</th><th>Player</th><th>W</th><th>D</th><th>L</th><th>Win %</th><th>Points</th></tr>
+                        </thead>
+                        <tbody id="tictactoe-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Memory -->
+            <section class="lb-card" aria-labelledby="memory-title">
+                <div class="lb-card-head">
+                    <div>
+                        <p class="lb-kicker"><span class="aqua">#02</span> | Puzzle</p>
+                        <h2 id="memory-title">Memory Challenge</h2>
+                    </div>
+                    <a class="lb-play" href="games/memory-cards-game/index.html">Play</a>
+                </div>
+                <div class="lb-filters" data-table="memory">
+                    <button type="button" class="lb-filter is-active" data-difficulty="all">All</button>
+                    <button type="button" class="lb-filter" data-difficulty="easy">Easy</button>
+                    <button type="button" class="lb-filter" data-difficulty="medium">Medium</button>
+                    <button type="button" class="lb-filter" data-difficulty="hard">Hard</button>
+                </div>
+                <div class="lb-table-wrap">
+                    <table class="lb-table">
+                        <thead>
+                            <tr><th>#</th><th>Player</th><th>Level</th><th>Best moves</th><th>Wins</th><th>Date</th></tr>
+                        </thead>
+                        <tbody id="memory-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Guess the Number -->
+            <section class="lb-card" aria-labelledby="guess-title">
+                <div class="lb-card-head">
+                    <div>
+                        <p class="lb-kicker"><span class="aqua">#03</span> | Classic</p>
+                        <h2 id="guess-title">Guessing the Number</h2>
+                    </div>
+                    <a class="lb-play" href="games/guess-the-number-game/index.html">Play</a>
+                </div>
+                <div class="lb-filters" data-table="guess">
+                    <button type="button" class="lb-filter is-active" data-difficulty="all">All</button>
+                    <button type="button" class="lb-filter" data-difficulty="easy">Easy</button>
+                    <button type="button" class="lb-filter" data-difficulty="medium">Medium</button>
+                    <button type="button" class="lb-filter" data-difficulty="hard">Hard</button>
+                </div>
+                <div class="lb-table-wrap">
+                    <table class="lb-table">
+                        <thead>
+                            <tr><th>#</th><th>Player</th><th>Level</th><th>Best attempts</th><th>Wins</th><th>Date</th></tr>
+                        </thead>
+                        <tbody id="guess-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- What's Your Vibe -->
+            <section class="lb-card" aria-labelledby="vibe-title">
+                <div class="lb-card-head">
+                    <div>
+                        <p class="lb-kicker"><span class="aqua">#04</span> | Quiz</p>
+                        <h2 id="vibe-title">What's Your Vibe?</h2>
+                    </div>
+                    <a class="lb-play" href="vibe.html">Play</a>
+                </div>
+                <p class="lb-note">No winners here, just each player's latest vibe.</p>
+                <div class="lb-table-wrap">
+                    <table class="lb-table">
+                        <thead>
+                            <tr><th>Player</th><th>Latest vibe</th><th>Plays</th><th>Date</th></tr>
+                        </thead>
+                        <tbody id="vibe-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <br>
+    <hr>
+    <footer class="d-flex sec2 jus-bwt">
+        <div>
+            <p class="aqua">ONLINE GAMING ARCADE</p>
+            <p class="des">play, compete,and have fun with our collection of classic and modern games</p>
+        </div>
+        <div class="wid-50">
+            <ul class="d-flex wid-100">
+                <li><a href="index.html" class="marg">Home</a></li>
+                <li><a href="index.html#playnw" class="marg">Games</a></li>
+                <li><a href="leaderboard.html" class="marg">Leaderboard</a></li>
+                <li><a href="" class="marg">About</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="css/JS/scores.js"></script>
+    <script src="css/JS/leaderboard.js"></script>
+</body>
+</html>

@@ -451,6 +451,7 @@ button:active {
     </section>
   </main>
 
+  <script src="../../css/JS/scores.js"></script>
   <script>
 const maxNumber = 100;
 const attemptsByLevel = {
@@ -625,6 +626,10 @@ function finishGame(won) {
     document.getElementById("result-title").textContent = "Congratulations!";
     document.getElementById("result-message").textContent =
       "You guessed the number in " + guesses.length + " attempts.";
+    if (window.CodePlayScores) {
+      CodePlayScores.submit("guess", { difficulty: currentLevel, attempts: guesses.length });
+    }
+
     const oldBest = getBestScore(currentLevel);
 
     if (oldBest === null || guesses.length < oldBest) {

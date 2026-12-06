@@ -220,6 +220,10 @@ function showResult() {
 
     card.appendChild(result);
 
+    if (window.CodePlayScores) {
+        CodePlayScores.submit("vibe", { vibe: resultNames.join(" + ") });
+    }
+
 
     document.getElementById("restartBtn")
         .addEventListener("click", restartQuiz);

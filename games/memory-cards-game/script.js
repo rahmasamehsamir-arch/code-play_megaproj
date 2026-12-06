@@ -179,6 +179,10 @@ function handleWin() {
     updateBestScoreDisplay();
   }
 
+  if (window.CodePlayScores) {
+    CodePlayScores.submit("memory", { difficulty: difficultySelect.value, moves });
+  }
+
   finalMovesDisplay.textContent = moves;
   winOverlay.hidden = false;
 }

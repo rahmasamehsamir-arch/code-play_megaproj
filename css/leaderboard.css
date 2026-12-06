@@ -1,0 +1,232 @@
+/* Leaderboard page — builds on css/style.css (nav, footer, colors). */
+
+/* style.css paints every element's background; keep the page's inner elements transparent. */
+.lb-page,
+.lb-page * {
+    background: transparent;
+}
+
+.lb-page {
+    width: min(94%, 1200px);
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.lb-header {
+    text-align: center;
+    margin: 30px 0 40px;
+}
+
+.lb-header .h1 {
+    margin: 10px 0;
+}
+
+.lb-header .play {
+    background: linear-gradient(to right, #3185ff, #6547f5, #a32de9, #ed42c5);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.lb-trophy {
+    color: orange;
+}
+
+.lb-user {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+.lb-btn {
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    color: white;
+    font: inherit;
+    font-size: 15px;
+    letter-spacing: inherit;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.lb-btn * {
+    color: inherit;
+}
+
+.lb-btn:hover {
+    border-color: aqua;
+    color: aqua;
+}
+
+.lb-btn--danger:hover {
+    border-color: #ff5c7a;
+    color: #ff5c7a;
+}
+
+/* Grid of 4 tables */
+.lb-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.lb-card {
+    padding: 22px;
+    border: 2px solid navy;
+    border-radius: 24px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.lb-card:hover {
+    border-color: #3185ff;
+    transform: translateY(-4px);
+}
+
+.lb-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.lb-card-head h2 {
+    margin: 4px 0 10px;
+    font-weight: 400;
+    font-size: 28px;
+}
+
+.lb-kicker {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.lb-play {
+    padding: 6px 18px;
+    border-radius: 10px;
+    background: orange !important;
+    color: black;
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+.lb-play:hover {
+    background: black !important;
+    color: orange;
+}
+
+.lb-note {
+    margin: 0 0 12px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+    font-weight: lighter;
+}
+
+/* Difficulty filter pills */
+.lb-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.lb-filter {
+    padding: 4px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.7);
+    font: inherit;
+    font-size: 14px;
+    letter-spacing: inherit;
+    cursor: pointer;
+}
+
+.lb-filter:hover {
+    color: white;
+    border-color: aqua;
+}
+
+.lb-filter.is-active {
+    color: aqua;
+    border-color: aqua;
+    background: rgba(0, 255, 255, 0.1);
+}
+
+/* Tables */
+.lb-table-wrap {
+    overflow-x: auto;
+}
+
+.lb-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+
+.lb-table th {
+    padding: 10px 8px;
+    border-bottom: 2px solid navy;
+    color: aqua;
+    font-weight: 400;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.lb-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid rgba(0, 0, 128, 0.6);
+    white-space: nowrap;
+}
+
+.lb-table tbody tr:hover td {
+    background: rgba(49, 133, 255, 0.08);
+}
+
+.lb-table tr.is-me td {
+    background: rgba(0, 255, 255, 0.08);
+}
+
+.lb-table tr.is-me .lb-name {
+    color: aqua;
+}
+
+.lb-rank {
+    width: 40px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.lb-rank--1 { color: gold; }
+.lb-rank--2 { color: silver; }
+.lb-rank--3 { color: #cd7f32; }
+
+.lb-name {
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lb-level {
+    text-transform: capitalize;
+}
+
+.lb-score {
+    color: orange;
+}
+
+.lb-empty td {
+    padding: 28px 8px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    white-space: normal;
+}
+
+@media (max-width: 860px) {
+    .lb-grid {
+        grid-template-columns: 1fr;
+    }
+}
